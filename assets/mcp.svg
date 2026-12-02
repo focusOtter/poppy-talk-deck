@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1696 380" role="img" aria-labelledby="mcp-title mcp-desc">
+  <title id="mcp-title">Poppy and MCP</title>
+  <desc id="mcp-desc">A personal agent sends an MCP tool call with signed Poppy Session proof and scoped access to an MCP server.</desc>
+  <defs>
+    <marker id="mcp-arrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1l10 5-10 5" fill="none" stroke="#b5b5ac" stroke-width="1.8"/></marker>
+  </defs>
+  <path d="M376 187H1320" stroke="#b5b5ac" stroke-width="4" marker-end="url(#mcp-arrow)"/>
+  <rect x="514" y="139" width="668" height="96" rx="6" fill="#cbf24e"/>
+  <text x="848" y="200" text-anchor="middle" font-family="system-ui,sans-serif" font-size="36" font-weight="700" fill="#0a0a0b">MCP tool call</text>
+  <text x="848" y="294" text-anchor="middle" font-family="monospace" font-size="28" fill="#f5f5f2">Poppy Session proof + scoped access token</text>
+  <g font-family="system-ui,sans-serif" fill="#f5f5f2">
+    <rect x="1" y="95" width="375" height="184" rx="6" fill="#141413" stroke="#707263" stroke-width="2"/>
+    <text x="31" y="148" font-family="monospace" font-size="23" fill="#b5b5ac">MCP CLIENT</text>
+    <text x="31" y="218" font-size="42" font-weight="700">Personal agent</text>
+    <rect x="1320" y="95" width="375" height="184" rx="6" fill="#141413" stroke="#707263" stroke-width="2"/>
+    <text x="1350" y="148" font-family="monospace" font-size="23" fill="#b5b5ac">VERIFIES ACCESS</text>
+    <text x="1350" y="218" font-size="42" font-weight="700">MCP server</text>
+  </g>
+</svg>

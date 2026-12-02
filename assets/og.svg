@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="og-title og-desc">
+  <title id="og-title">Poppy by Michael Liendo</title>
+  <desc id="og-desc">Poppy talk artwork with a lime wordmark on a black background.</desc>
+  <defs>
+    <radialGradient id="og-glow" cx="79%" cy="45%" r="65%"><stop stop-color="#262c16"/><stop offset="1" stop-color="#0a0a0b"/></radialGradient>
+    <pattern id="og-stripes" width="48" height="48" patternUnits="userSpaceOnUse" patternTransform="rotate(41)"><path d="M0 0v48" stroke="#cbf24e" stroke-opacity=".18"/></pattern>
+  </defs>
+  <path d="M0 0h1200v630H0z" fill="url(#og-glow)"/>
+  <path d="M600 0h600v630H600z" fill="url(#og-stripes)"/>
+  <path d="M0 0h1200v5H0z" fill="#cbf24e"/>
+  <g transform="rotate(-12 938 312)">
+    <rect x="783" y="170" width="310" height="284" fill="#12150c" stroke="#cbf24e" stroke-opacity=".7" stroke-width="2"/>
+    <text x="940" y="360" text-anchor="middle" font-family="system-ui,sans-serif" font-size="130" font-weight="900" letter-spacing="-12" fill="#cbf24e">PP</text>
+    <text x="1031" y="227" font-family="monospace" font-size="42" fill="#cbf24e">↗</text>
+  </g>
+  <text x="76" y="129" fill="#cbf24e" font-family="monospace" font-size="22" letter-spacing="3">AUTH0 / PERSONAL AGENTS</text>
+  <text x="65" y="343" fill="#f5f5f2" font-family="system-ui,sans-serif" font-size="176" font-weight="900" letter-spacing="-14">Poppy<tspan fill="#cbf24e">.</tspan></text>
+  <text x="76" y="405" fill="#b5b5ac" font-family="system-ui,sans-serif" font-size="38">Personal Agent Protocol</text>
+  <text x="76" y="549" fill="#f5f5f2" font-family="system-ui,sans-serif" font-size="26" font-weight="700">Michael Liendo <tspan fill="#cbf24e">/</tspan> Auth0</text>
+</svg>

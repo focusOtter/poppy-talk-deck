@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0a0b">
+  <title>Poppy | Michael Liendo</title>
+  <meta name="description" content="Michael Liendo demos the Personal Agent Protocol at Otter Outfitters and shows how an agent shops with scoped access.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Poppy | Michael Liendo">
+  <meta property="og:description" content="Let your agent shop for you without handing it the keys.">
+  <meta property="og:image" content="https://poppy-talk-deck.vercel.app/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Poppy. Personal Agent Protocol. A talk by Michael Liendo.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/deck.css">
+  <script src="assets/token-claims.js" defer></script>
+  <script src="assets/deck.js" defer></script>
+</head>
+<body>
+  <div class="deck-viewport">
+    <main class="deck-stage" aria-label="Personal Agent Protocol talk">
+      <section id="intro" class="slide hero active" data-label="Intro" aria-labelledby="intro-title">
+        <div class="stripe" aria-hidden="true"></div>
+        <div class="hero-mark" aria-hidden="true">PP<span>↗</span></div>
+        <div class="hero-copy">
+          <p class="eyebrow"><i></i> Auth0 / Personal agents</p>
+          <h1 id="intro-title">Poppy<span>.</span></h1>
+          <p class="hero-sub">Personal Agent Protocol</p>
+        </div>
+        <p class="byline"><strong>Michael Liendo</strong> <b>|</b> Staff Developer Advocate <b>|</b> Auth0</p>
+        <template class="notes" data-time="0:00–0:20">[Talking head] Hey, I’m Michael Liendo. I’m a Staff Developer Advocate at Auth0. I want my agent to shop for me. I don’t want to give it the keys to my account. Let’s look at how Poppy helps.</template>
+      </section>
+      <section id="problem" class="slide" data-label="Before Poppy" aria-labelledby="problem-title">
+        <p class="eyebrow"><i></i> 02 / The problem</p>
+        <h2 id="problem-title">Who’s really<br> <em>behind the click?</em></h2>
+        <div class="two-up bottom-block">
+          <article><p class="tag">01 / Customer</p><h3>Hand over your login?</h3><p>Hard to give just enough access.</p></article>
+          <article><p class="tag">02 / Business</p><h3>It all looks like you.</h3><p>Hard to tell who actually did what.</p></article>
+        </div>
+        <template class="notes" data-time="0:20–1:05">Before Poppy, one way to get an agent into my account was to let it use my password or an existing browser session. Now it has the same access I do. I might want help adding a dry bag to my cart. That doesn’t mean the agent needs access to my profile or order history. From the store’s point of view, both clicks can look like they came from me. That makes it harder to enforce a narrower set of permissions or answer a simple question later: who actually did this?</template>
+      </section>
+      <section id="solution" class="slide" data-label="The solution" aria-labelledby="solution-title">
+        <p class="eyebrow"><i></i> 03 / Personal Agent Protocol</p>
+        <h2 id="solution-title">Let the agent in.<br><em>Don’t hand it the keys.</em></h2>
+        <div class="two-up bottom-block">
+          <article><p class="tag">01 / Browser join</p><h3>Signed Client</h3><p>The agent joins the site with a signed session.</p></article>
+          <article><p class="tag">02 / Direct calls</p><h3>API or MCP</h3><p>The agent sends signed requests to the service.</p></article>
+        </div>
+        <template class="notes" data-time="1:05–2:00">Poppy is an open protocol for letting my agent act for me without having it pass itself off as me. There are two paths I want you to know. A Signed Client can join a browser session and use the site. Or the agent can send signed requests directly to an API or MCP server. The signature helps the service verify the agent session. For account actions the customer signs in and grants scopes. The service still decides what those scopes allow. In this demo we’re taking the direct API path. Watch for when the agent has to stop and ask me for more access.</template>
+      </section>
+      <section id="demo" class="slide demo" data-label="Live demo" aria-labelledby="demo-title">
+        <p class="eyebrow"><i></i> 04 / Live demo</p>
+        <div class="demo-ring" aria-hidden="true"><span>↗</span></div>
+        <h2 id="demo-title">Otter<br><em>Outfitters.</em></h2>
+        <p class="deck-sub">Let’s get my agent to shop for me.</p>
+        <a class="button" href="https://poppy-otter-outfitters.vercel.app/" target="_blank" rel="noopener">Open the store <span aria-hidden="true">↗</span></a>
+        <template class="notes" data-time="2:00–4:30">[2:00 Store] Browse the gear. Pick a dry bag. “I want my agent to shop for me.” [2:25 Devin] Ask the demo bot to find a dry bag and place a simulated order. [2:55 Auth0] Sign in with the fresh demo account. Review and approve cart access. [3:35 Auth0] Review and approve the added order scope. This grants access to an action. It isn’t approval of a specific purchase. [4:00 Store] Show the simulated receipt and the Personal agent vs You activity lanes. Point to Disconnect: it ends the agent’s Poppy Session without revoking its OAuth grant. [4:30 Slides] Compare the tokens.</template>
+      </section>
+      <section id="tokens" class="slide tokens" data-label="The tokens" aria-labelledby="tokens-title">
+        <p class="eyebrow"><i></i> 05 / The request under the hood</p>
+        <h2 id="tokens-title">Same shopper. <em>Different access.</em></h2>
+        <p class="deck-sub">Real redacted excerpts · After cart consent · No <code>act</code> claim in either token</p>
+        <div class="token-grid">
+          <article><p class="tag">Before / Reused shopper token</p><pre><code id="before-claims"></code></pre></article>
+          <article><p class="tag">With Poppy / Agent’s access token</p><pre><code id="after-claims"></code></pre></article>
+        </div>
+        <div class="proof"><strong>Separate signed proof</strong><code id="proof-claims"></code></div>
+        <template class="notes" data-time="4:30–5:15">These are real redacted claims. On the left is the regular shopper token an agent would have had to reuse. On the right is the token the agent got after cart consent. Look at three things. The authorized party changes to the agent’s metadata URL. The scope shrinks to cart:write. The audience no longer includes userinfo. Neither token has an act claim. On the wire there’s also a separate ES256-signed Poppy-Session header. It binds the proof to this request and to the access token. That’s how this demo knows there’s an agent involved.</template>
+      </section>
+      <section id="mcp" class="slide" data-label="Poppy + MCP" aria-labelledby="mcp-title">
+        <p class="eyebrow"><i></i> 06 / Poppy + MCP</p>
+        <h2 id="mcp-title">MCP is the tool call.<br><em>Poppy is the delegation.</em></h2>
+        <img class="cutaway" src="assets/mcp.svg" alt="Personal agent sends an MCP tool call with Poppy session proof and a scoped token to the MCP server.">
+        <template class="notes" data-time="5:15–5:55">[Talking head → MCP b-roll] MCP and Poppy solve different problems. MCP tells the agent how to discover a tool and call it. Poppy gives the service a way to verify the agent session and tie access back to the customer’s scopes. Put them together and a signed-in agent can make an MCP tool call with a signed Poppy Session and a scoped access token. The server checks both and enforces what the tool needs. We used a regular HTTP API in the demo. MCP is another place to apply the same delegation model.</template>
+      </section>
+      <section id="principal" class="slide" data-label="Agents as Principals" aria-labelledby="principal-title">
+        <p class="eyebrow"><i></i> 07 / Agents as Principals</p>
+        <h2 id="principal-title">The session isn’t<br><em>the principal.</em></h2>
+        <img class="cutaway" src="assets/agent-principal.svg" alt="Today the demo attributes the request through a verified Poppy Session. Coming soon, the token’s act claim can name the Auth0 agent principal.">
+        <template class="notes" data-time="5:55–6:30">[Talking head → Agents as Principals b-roll] Poppy gives this demo a signed agent session. Agents as Principals gives the agent its own identity in Auth0. In a delegated token the customer is still the subject. When agent subject claims are enabled, act can identify the agent acting for that customer. That’s coming soon to this demo. It’s turned off on this tenant today, so our API attributes the action using the verified Poppy Session and checks permission using the scoped access token.</template>
+      </section>
+      <section id="conclusion" class="slide" data-label="Recap" aria-labelledby="conclusion-title">
+        <p class="eyebrow"><i></i> 08 / Recap</p>
+        <h2 id="conclusion-title">Verify the agent.<br><em>Scope the access.</em></h2>
+        <div class="landscape">
+          <div><strong>Clerk</strong><span>Signed-in browser join</span></div>
+          <div><strong>WorkOS AuthKit</strong><span>Poppy MCP access</span></div>
+          <div><strong>Auth0</strong><span>Browser join + signed API / MCP calls</span></div>
+        </div>
+        <div class="end-row"><a class="button" href="https://auth0.com/docs/ai-agents-mcp/personal-agents/quickstart" target="_blank" rel="noopener">Poppy quickstart <span aria-hidden="true">↗</span></a><span>auth0.com/docs → Personal Agents</span></div>
+        <template class="notes" data-time="6:30–7:10">[Talking head] Here’s the takeaway. Verify the agent. Ask for just the access it needs. Keep its actions distinct from the customer’s. Poppy is an open protocol. Clerk documents signed-in browser joins. WorkOS AuthKit documents Poppy for MCP access. Auth0 documents browser joins as well as signed API and MCP calls. If you want to build this yourself, start with the Auth0 Personal Agents quickstart. Thanks for watching!</template>
+      </section>
+      <footer class="deck-footer">
+        <span>Poppy <span class="footer-slash">/</span> Auth0</span>
+        <nav aria-label="Slide navigation"><button type="button" id="prev" aria-label="Previous slide">←</button><span id="counter" aria-live="polite">01 / 08</span><button type="button" id="next" aria-label="Next slide">→</button></nav>
+      </footer>
+    </main>
+  </div>
+  <dialog id="speaker-notes" aria-labelledby="notes-title">
+    <button type="button" id="close-notes" aria-label="Close speaker notes">×</button>
+    <p id="notes-time" class="tag"></p>
+    <h2 id="notes-title"></h2>
+    <p id="notes-copy"></p>
+    <p class="notes-hint">← / → to change slide · N or Esc to close</p>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1696 380" role="img" aria-labelledby="agent-principal-title agent-principal-desc">
+  <title id="agent-principal-title">Poppy Session and agent principal</title>
+  <desc id="agent-principal-desc">Outfitters uses a signed session for attribution today and can add an Auth0 agent identity to the token in the future.</desc>
+  <rect x="1" y="39" width="819" height="299" rx="6" fill="#141413" stroke="#707263" stroke-width="2"/>
+  <rect x="851" y="39" width="844" height="299" rx="6" fill="#191e10" stroke="#cbf24e" stroke-width="2" stroke-dasharray="10 7"/>
+  <g font-family="monospace" font-size="24">
+    <text x="39" y="105" fill="#b5b5ac">TODAY IN THE DEMO</text>
+    <text x="889" y="105" fill="#cbf24e">COMING SOON TO THIS DEMO</text>
+  </g>
+  <g font-family="system-ui,sans-serif" fill="#f5f5f2">
+    <text x="39" y="191" font-size="50" font-weight="700">Signed Poppy Session</text>
+    <text x="39" y="255" font-size="34" fill="#b5b5ac">The API verifies the agent session.</text>
+    <text x="889" y="191" font-size="50" font-weight="700">Agent identity in the token</text>
+    <text x="889" y="255" font-size="34" fill="#b5b5ac">The customer stays the subject.</text>
+    <text x="889" y="302" font-size="34" fill="#b5b5ac"><tspan fill="#cbf24e" font-family="monospace">act</tspan> can identify the agent principal.</text>
+  </g>
+</svg>
