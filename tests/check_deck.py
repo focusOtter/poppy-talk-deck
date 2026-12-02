@@ -21,6 +21,10 @@ def check_deck(browser, url, shots):
         active = page.locator(".slide.active")
         expect(active).to_have_count(1)
         expect(active).to_have_attribute("id", slide_id)
+        assert active.evaluate("(el) => getComputedStyle(el).opacity") == "1"
+        assert page.locator(".slide:not(.active)").evaluate_all(
+            "(slides) => slides.every((slide) => getComputedStyle(slide).visibility === 'hidden')"
+        )
         expect(page.locator("#counter")).to_have_text(f"{index:02} / 08")
         for element in active.locator("h1, h2, h3, pre, img, .button").all():
             box = element.bounding_box()
@@ -49,6 +53,10 @@ def check_deck(browser, url, shots):
     expect(page.locator("#proof-claims")).to_contain_text("ES256")
     for width, height in [(1280, 720), (390, 844)]:
         page.set_viewport_size({"width": width, "height": height})
+        page.wait_for_function("""() => {
+            const stage = document.querySelector(".deck-stage").getBoundingClientRect();
+            return stage.width <= innerWidth + 1 && stage.height <= innerHeight + 1;
+        }""")
         stage = page.locator(".deck-stage").bounding_box()
         assert abs(stage["width"] / stage["height"] - 16 / 9) < 0.01
         assert stage["width"] <= width + 1 and stage["height"] <= height + 1

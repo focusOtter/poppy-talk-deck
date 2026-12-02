@@ -102,4 +102,7 @@ dialog p.tag, dialog .notes-hint { font-size: 14px; }
 .notes-hint { color: var(--muted); margin-top: 24px; }
 #close-notes { float: right; color: var(--ink); background: transparent; border: 0; cursor: pointer; font-size: 24px; }
 @media print { .deck-footer, dialog { display: none; } }
-@media (prefers-reduced-motion: reduce) { .hero.active .hero-copy { animation: none; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after, dialog::backdrop { transition-property: none; }
+  .hero.active .hero-copy { animation: none; }
+}
