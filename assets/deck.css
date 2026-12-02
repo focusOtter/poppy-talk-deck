@@ -43,8 +43,9 @@ h3 { font-size: 56px; line-height: 1.06; letter-spacing: -.033em; }
 .byline strong { color: var(--ink); font-weight: 700; }
 .byline b { font-weight: 400; color: var(--lime); margin: 0 12px; }
 .stripe { position: absolute; inset: 0 0 0 55%; background: repeating-linear-gradient(132deg, transparent 0 37px, #cbf24e14 38px 39px, transparent 40px 70px); mask-image: linear-gradient(to right, transparent, black); }
-.hero-mark { position: absolute; z-index: 0; top: 262px; right: 165px; width: 580px; height: 510px; display: flex; justify-content: center; align-items: center; transform: rotate(-12deg); border: 2px solid #cbf24e70; background: #10120b; color: var(--lime); font: 800 216px/.8 var(--display); letter-spacing: -.105em; }
-.hero-mark span { position: absolute; top: 35px; right: 42px; font: 500 69px/1 var(--mono); }
+.hero-portrait { position: absolute; top: 307px; right: 210px; width: 396px; height: 396px; }
+.hero-portrait::before { content: ""; position: absolute; inset: -28px; border: 2px solid #cbf24e70; transform: rotate(-12deg); }
+.hero-portrait img { position: relative; display: block; outline: 2px solid var(--lime); }
 .hero.active .hero-copy { animation: rise .48s cubic-bezier(.16, 1, .3, 1) both; }
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
 

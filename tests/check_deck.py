@@ -51,10 +51,13 @@ def check_deck(browser, url, shots):
             "(slides) => slides.every((slide) => getComputedStyle(slide).visibility === 'hidden')"
         )
         expect(page.locator("#counter")).to_have_text(f"{index:02} / 08")
-        for element in active.locator("h1, h2, h3, pre, object, .button").all():
+        for element in active.locator("h1, h2, h3, pre, img, object, .button").all():
             box = element.bounding_box()
             assert box and box["x"] >= 0 and box["x"] + box["width"] <= 1920
             assert box["y"] >= 0 and box["y"] + box["height"] <= 990
+        if slide_id == "intro":
+            portrait = active.get_by_role("img", name="Michael Liendo speaking onstage")
+            assert portrait.evaluate("async (img) => { await img.decode(); return img.naturalWidth === 396; }")
         if slide_id == "solution":
             expect(active.locator("article").filter(has_text="Signed Client")).to_contain_text(
                 "Agent metadata + public keys + signed requests"
