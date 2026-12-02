@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 440" role="img" aria-labelledby="architecture-title architecture-desc">
+  <title id="architecture-title">Poppy talk recording architecture</title>
+  <desc id="architecture-desc">The Vercel slide deck shows two local cutaways and redacted excerpts while Michael alternates to Outfitters and Devin with Auth0 consent.</desc>
+  <defs>
+    <marker id="architecture-arrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1l10 5-10 5" fill="none" stroke="#b5b5ac" stroke-width="1.8"/></marker>
+  </defs>
+  <rect width="1280" height="440" fill="#0a0a0b"/>
+  <text x="55" y="54" fill="#cbf24e" font-family="monospace" font-size="17">POPPY / RECORDING SETUP</text>
+  <g fill="none" stroke="#b5b5ac" stroke-width="2" marker-end="url(#architecture-arrow)">
+    <path d="M385 170H895"/>
+    <path d="M385 320H895"/>
+  </g>
+  <g fill="#141413" stroke="#707263">
+    <rect x="55" y="115" width="330" height="110" rx="6" fill="#191e10" stroke="#cbf24e"/>
+    <rect x="895" y="115" width="330" height="110" rx="6"/>
+    <rect x="55" y="265" width="330" height="110" rx="6"/>
+    <rect x="895" y="265" width="330" height="110" rx="6"/>
+  </g>
+  <g fill="#0a0a0b">
+    <rect x="545" y="154" width="190" height="31"/>
+    <rect x="525" y="304" width="230" height="31"/>
+  </g>
+  <g text-anchor="middle" font-family="monospace" fill="#b5b5ac" font-size="16">
+    <text x="640" y="175">Serves static files</text>
+    <text x="640" y="325">Signed API requests</text>
+  </g>
+  <g font-family="system-ui,sans-serif" fill="#f5f5f2" font-size="25" font-weight="700">
+    <text x="76" y="163">Vercel slide deck</text>
+    <text x="916" y="163">Deck + cutaways</text>
+    <text x="76" y="313">Devin demo bot</text>
+    <text x="916" y="313">Otter Outfitters API</text>
+  </g>
+  <g font-family="system-ui,sans-serif" fill="#b5b5ac" font-size="19">
+    <text x="76" y="195">No sign-in or backend</text>
+    <text x="916" y="195">Includes redacted excerpts</text>
+    <text x="76" y="345">Michael grants scopes in Auth0</text>
+    <text x="916" y="345">Validates session and scopes</text>
+  </g>
+</svg>
