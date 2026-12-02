@@ -5,7 +5,7 @@ Michael Liendo’s seven-minute Auth0 talk. The deck shows what changes when an 
 ## Present or record
 
 - [Run of show](RUN_OF_SHOW.md) · [Speaker notes](SPEAKER_NOTES.md)
-- [MCP cutaway](broll/mcp.html) · [Agents as Principals cutaway](broll/agent-principal.html)
+- [B-roll index](broll/index.html) · [MCP cutaway](broll/mcp.html) · [Agents as Principals cutaway](broll/agent-principal.html)
 - [Live Otter Outfitters store](https://poppy-otter-outfitters.vercel.app/) · [Why Poppy?](https://poppy-otter-outfitters.vercel.app/why-poppy) · [Auth0 quickstart](https://auth0.com/docs/ai-agents-mcp/personal-agents/quickstart)
 
 Use **← / →** or the footer arrows to navigate. Use **F** for fullscreen and **N** to open speaker notes. Slide URLs use named fragments such as `/#tokens` so you can jump straight to a take. Keep the store and the demo bot open in separate tabs.

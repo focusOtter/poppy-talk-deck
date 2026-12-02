@@ -10,6 +10,31 @@ NOTES = ("0:00–0:20", "0:20–1:05", "1:05–2:00", "2:00–4:30",
          "4:30–5:15", "5:15–5:55", "5:55–6:30", "6:30–7:10")
 
 
+def check_diagram(diagram, expected_cards):
+    result = diagram.evaluate("""async (embed) => {
+        const doc = embed.contentDocument;
+        const cards = [...doc.querySelectorAll(".diagram-card")];
+        const needs = [...doc.querySelectorAll("text, tspan")].map((el) => {
+            const style = doc.defaultView.getComputedStyle(el);
+            return [style.fontFamily.split(",")[0], style.fontWeight];
+        });
+        const fonts = await Promise.all(needs.map(async ([family, weight]) =>
+            ["Bricolage", "Hanken", "Spline"].includes(family)
+            && (await doc.fonts.load(weight + " 32px " + family)).length > 0
+        ));
+        const overflow = cards.flatMap((card) => {
+            const box = card.querySelector("rect").getBBox();
+            return [...card.querySelectorAll("text")].filter((el) => {
+                const text = el.getBBox();
+                return text.x < box.x + 20 || text.x + text.width > box.x + box.width - 20
+                    || text.y < box.y + 12 || text.y + text.height > box.y + box.height - 12;
+            }).map((el) => el.textContent);
+        });
+        return { cards: cards.length, overflow, loaded: fonts.length > 0 && fonts.every(Boolean) };
+    }""")
+    assert result == {"cards": expected_cards, "overflow": [], "loaded": True}, result
+
+
 def check_deck(browser, url, shots):
     page = browser.new_page(viewport={"width": 1920, "height": 1080}, reduced_motion="reduce")
     errors = []
@@ -26,12 +51,16 @@ def check_deck(browser, url, shots):
             "(slides) => slides.every((slide) => getComputedStyle(slide).visibility === 'hidden')"
         )
         expect(page.locator("#counter")).to_have_text(f"{index:02} / 08")
-        for element in active.locator("h1, h2, h3, pre, img, .button").all():
+        for element in active.locator("h1, h2, h3, pre, object, .button").all():
             box = element.bounding_box()
             assert box and box["x"] >= 0 and box["x"] + box["width"] <= 1920
             assert box["y"] >= 0 and box["y"] + box["height"] <= 990
-            if element.evaluate("(el) => el.tagName === 'IMG'"):
-                assert element.evaluate("async (img) => { await img.decode(); return img.naturalWidth > 0; }")
+        if slide_id == "solution":
+            expect(active.locator("article").filter(has_text="Signed Client")).to_contain_text(
+                "Agent metadata + public keys + signed requests"
+            )
+        if slide_id in ("mcp", "principal"):
+            check_diagram(active.locator("object"), 3 if slide_id == "mcp" else 2)
         if shots:
             page.screenshot(path=shots / f"{index:02}-{slide_id}.png")
         page.keyboard.press("n")
@@ -63,17 +92,25 @@ def check_deck(browser, url, shots):
     if shots:
         page.screenshot(path=shots / "qa-phone.png")
     page.set_viewport_size({"width": 1920, "height": 1080})
-    for diagram in ("mcp", "agent-principal"):
-        assert page.goto(f"{url}broll/{diagram}.html").ok
-        img = page.locator("main img")
-        assert img.evaluate("async (el) => { await el.decode(); return el.naturalWidth > 0; }")
+    assert page.goto(f"{url}broll/").ok
+    expect(page.get_by_role("heading", name="B-roll.")).to_be_visible()
+    page.evaluate("document.fonts.ready")
+    if shots:
+        page.screenshot(path=shots / "broll-index.png")
+    for diagram, label, cards in [("mcp", "06 / Poppy + MCP", 3),
+                                   ("agent-principal", "07 / Agents as Principals", 2)]:
+        page.get_by_role("link", name=label, exact=True).click()
+        expect(page).to_have_url(f"{url}broll/{diagram}.html")
+        page.wait_for_load_state()
+        check_diagram(page.locator("main object"), cards)
         assert page.locator("main").bounding_box()["height"] == 1080
         page.evaluate("document.fonts.ready")
         if shots:
             page.screenshot(path=shots / f"broll-{diagram}.png")
+        page.go_back()
     assert page.request.get(f"{url}assets/og.png").ok
     assert not errors, errors
-    print("PASS: 8 slides, 2 b-roll pages, slide navigation, timed notes, redacted claims, and 16:9 scaling")
+    print("PASS: 8 slides, 3 b-roll pages, diagram fonts and text fit, slide navigation, timed notes, redacted claims, and 16:9 scaling")
 
 
 if __name__ == "__main__":

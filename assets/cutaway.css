@@ -14,4 +14,8 @@
 .cutaway-content .eyebrow i { width: .65cqw; height: .65cqw; }
 .cutaway-content h1 { font-size: 6.5cqw; line-height: .94; letter-spacing: -.055em; margin: 3.7cqw 0 0; }
 .cutaway-content h1 span { color: var(--lime); }
-.cutaway-content img { width: 100%; height: auto; margin-top: 2.6cqw; }
+.cutaway-content object { display: block; width: 100%; aspect-ratio: 1696 / 380; margin-top: 2.6cqw; }
+.cutaway-index .deck-sub { font-size: 2cqw; margin-top: 1.5cqw; }
+.cutaway-index nav { display: grid; gap: 1.2cqw; justify-items: start; margin-top: 3cqw; }
+.cutaway-index .button { gap: 1.45cqw; padding: .94cqw 1.3cqw; font-size: 1.5cqw; }
+.cutaway-index .back-link { display: inline-block; margin-top: 2.2cqw; color: var(--ink); font: 500 1.25cqw/1.3 var(--mono); text-underline-offset: .23em; }

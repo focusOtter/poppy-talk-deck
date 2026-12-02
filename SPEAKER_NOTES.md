@@ -10,7 +10,7 @@ Before Poppy, one way to get an agent into my account was to let it use my passw
 
 ## 3 · The solution · 1:05–2:00
 
-Poppy is an open protocol for letting my agent act for me without having it pass itself off as me. There are two paths I want you to know. A Signed Client can join a browser session and use the site. Or the agent can send signed requests directly to an API or MCP server. The signature helps the service verify the agent session. For account actions the customer signs in and grants scopes. The service still decides what those scopes allow. In this demo we’re taking the direct API path. Watch for when the agent has to stop and ask me for more access.
+Poppy is an open protocol for letting my agent act for me without having it pass itself off as me. The Signed Client is the agent’s own identity. It publishes a metadata document called a CIMD. That document points to the agent’s public keys so a service can verify signed requests. Browser join is a separate idea: the agent can join a website session or call an API or MCP server directly. For account actions the customer signs in and grants scopes. The service still decides what those scopes allow. We’ll use the direct API path and watch for when the agent has to stop and ask for more access.
 
 ## 4 · Live demo · 2:00–4:30
 

@@ -45,10 +45,10 @@
         <p class="eyebrow"><i></i> 03 / Personal Agent Protocol</p>
         <h2 id="solution-title">Let the agent in.<br><em>Don’t hand it the keys.</em></h2>
         <div class="two-up bottom-block">
-          <article><p class="tag">01 / Browser join</p><h3>Signed Client</h3><p>The agent joins the site with a signed session.</p></article>
-          <article><p class="tag">02 / Direct calls</p><h3>API or MCP</h3><p>The agent sends signed requests to the service.</p></article>
+          <article><p class="tag">01 / Agent identity</p><h3>Signed Client</h3><p>Agent metadata + public keys + signed requests</p></article>
+          <article><p class="tag">02 / How it connects</p><h3>Browser, API, or MCP</h3><p>Join a site or call the service directly.</p></article>
         </div>
-        <template class="notes" data-time="1:05–2:00">Poppy is an open protocol for letting my agent act for me without having it pass itself off as me. There are two paths I want you to know. A Signed Client can join a browser session and use the site. Or the agent can send signed requests directly to an API or MCP server. The signature helps the service verify the agent session. For account actions the customer signs in and grants scopes. The service still decides what those scopes allow. In this demo we’re taking the direct API path. Watch for when the agent has to stop and ask me for more access.</template>
+        <template class="notes" data-time="1:05–2:00">Poppy is an open protocol for letting my agent act for me without having it pass itself off as me. The Signed Client is the agent’s own identity. It publishes a metadata document called a CIMD. That document points to the agent’s public keys so a service can verify signed requests. Browser join is a separate idea: the agent can join a website session or call an API or MCP server directly. For account actions the customer signs in and grants scopes. The service still decides what those scopes allow. We’ll use the direct API path and watch for when the agent has to stop and ask for more access.</template>
       </section>
       <section id="demo" class="slide demo" data-label="Live demo" aria-labelledby="demo-title">
         <p class="eyebrow"><i></i> 04 / Live demo</p>
@@ -72,13 +72,13 @@
       <section id="mcp" class="slide" data-label="Poppy + MCP" aria-labelledby="mcp-title">
         <p class="eyebrow"><i></i> 06 / Poppy + MCP</p>
         <h2 id="mcp-title">MCP is the tool call.<br><em>Poppy is the delegation.</em></h2>
-        <img class="cutaway" src="assets/mcp.svg" alt="Personal agent sends an MCP tool call with Poppy session proof and a scoped token to the MCP server.">
+        <object class="cutaway" type="image/svg+xml" data="assets/mcp.svg" aria-label="Poppy and MCP diagram">A personal agent sends an MCP tool call with Poppy session proof and a scoped token to the MCP server.</object>
         <template class="notes" data-time="5:15–5:55">[Talking head → MCP b-roll] MCP and Poppy solve different problems. MCP tells the agent how to discover a tool and call it. Poppy gives the service a way to verify the agent session and tie access back to the customer’s scopes. Put them together and a signed-in agent can make an MCP tool call with a signed Poppy Session and a scoped access token. The server checks both and enforces what the tool needs. We used a regular HTTP API in the demo. MCP is another place to apply the same delegation model.</template>
       </section>
       <section id="principal" class="slide" data-label="Agents as Principals" aria-labelledby="principal-title">
         <p class="eyebrow"><i></i> 07 / Agents as Principals</p>
         <h2 id="principal-title">The session isn’t<br><em>the principal.</em></h2>
-        <img class="cutaway" src="assets/agent-principal.svg" alt="Today the demo attributes the request through a verified Poppy Session. Coming soon, the token’s act claim can name the Auth0 agent principal.">
+        <object class="cutaway" type="image/svg+xml" data="assets/agent-principal.svg" aria-label="Poppy Session and agent principal diagram">Today the demo attributes the request through a verified Poppy Session. In the future the token’s act claim can name the Auth0 agent principal.</object>
         <template class="notes" data-time="5:55–6:30">[Talking head → Agents as Principals b-roll] Poppy gives this demo a signed agent session. Agents as Principals gives the agent its own identity in Auth0. In a delegated token the customer is still the subject. When agent subject claims are enabled, act can identify the agent acting for that customer. That’s coming soon to this demo. It’s turned off on this tenant today, so our API attributes the action using the verified Poppy Session and checks permission using the scoped access token.</template>
       </section>
       <section id="conclusion" class="slide" data-label="Recap" aria-labelledby="conclusion-title">

@@ -6,7 +6,7 @@
 | --- | ---: | --- | --- | --- |
 | 0:00–0:20 | 0:20 | 1 · Intro | Talking head → Slides | Introduce yourself and say what you want your agent to do. |
 | 0:20–1:05 | 0:45 | 2 · Problem | Slides | Explain the cost of handing over a login for both shopper and store. |
-| 1:05–2:00 | 0:55 | 3 · Poppy | Slides | Contrast a Signed Client browser join with signed direct API or MCP calls. |
+| 1:05–2:00 | 0:55 | 3 · Poppy | Slides | Explain the Signed Client’s metadata and keys. Then show the browser join and direct API or MCP paths. |
 | 2:00–4:30 | 2:30 | 4 · Demo | Slides → Store → Devin → Store | Browse at 2:00. Give the bot the order request at 2:25. Review cart consent at 2:55 and the incremental order scope at 3:35. Show receipt and Activity at 4:00. |
 | 4:30–5:15 | 0:45 | 5 · Tokens | Slides | Point to `azp`, `scope` and `aud`. End on the separate signed proof. |
 | 5:15–5:55 | 0:40 | 6 · MCP | Talking head → [MCP cutaway](broll/mcp.html) | Cut in on “MCP is how you call the tool. Poppy is how you delegate access.” |

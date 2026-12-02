@@ -1,5 +1,10 @@
 {
   "framework": null,
   "buildCommand": null,
-  "outputDirectory": "."
+  "outputDirectory": ".",
+  "rewrites": [
+    { "source": "/broll", "destination": "/broll/index.html" },
+    { "source": "/broll/mcp", "destination": "/broll/mcp.html" },
+    { "source": "/broll/agent-principal", "destination": "/broll/agent-principal.html" }
+  ]
 }
